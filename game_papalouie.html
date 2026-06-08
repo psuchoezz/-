@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Папа Луи - Википедия</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe6f2 100%); 
+            margin: 0; 
+            padding: 20px; 
+            color: #4a4a4a; 
+        }
+        
+        .back-btn { 
+            display: inline-block; 
+            margin-bottom: 20px; 
+            color: #ff9900; 
+            text-decoration: none; 
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+        .back-btn:hover {
+            transform: translateX(-5px);
+            color: #e68a00;
+        }
+        
+        .container { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 25px; 
+            max-width: 700px; 
+            margin: 20px auto; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+        }
+
+        .flash-badge {
+            background: #ff9900; 
+            color: white; 
+            padding: 5px 10px; 
+            border-radius: 6px; 
+            font-weight: bold; 
+            font-size: 11px; 
+            display: inline-block; 
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        h1 { 
+            color: #ff9900; 
+            margin-top: 5px;
+            font-size: 28px;
+        }
+        
+        /* Стильное предупреждение о Flash */
+        .flash-warning { 
+            background: #fff9f2; 
+            color: #ba7500; 
+            padding: 15px 20px; 
+            border-radius: 12px; 
+            border-left: 5px solid #ff9900; 
+            margin-bottom: 25px; 
+            font-size: 14px;
+        }
+
+        /* Экран игры */
+        .visual-box { 
+            width: 100%; 
+            height: 300px; 
+            background: #2b2b2b; 
+            border-radius: 15px; 
+            margin-bottom: 25px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: #fff; 
+            font-size: 18px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        /* Блок Аналитики */
+        .stats-box { 
+            background: #fffcf5; 
+            padding: 20px; 
+            border-radius: 15px; 
+            margin-top: 25px; 
+            border-left: 5px solid #ff9900;
+        }
+        .stats-box h3 { margin-top: 0; color: #ff9900; }
+
+        .stars { color: #ffcc00; font-size: 22px; cursor: pointer; transition: transform 0.2s; display: inline-block; }
+        .stars:hover { transform: scale(1.1); }
+
+        /* Блок отзывов */
+        .reviews-box { margin-top: 30px; }
+        .review-item {
+            background: #fdfdfd;
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #f0f0f0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .com-input {
+            width: 100%; 
+            padding: 12px; 
+            border: 2px solid #ffe6d5; 
+            border-radius: 12px;
+            font-family: inherit;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        .com-input:focus {
+            outline: none;
+            border-color: #ff9900;
+            box-shadow: 0 0 10px rgba(255, 153, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="index.html" class="back-btn">⬅️  Назад в каталог</a>
+    <br>
+    <span class="flash-badge">⚡ РЕТРО ФЛЕШ-ЭПОХА</span>
+    <h1>🍔  Кафе Папы Луи: Пиццерия</h1>
+    
+    <div class="flash-warning">
+        <strong>⚠️  Обратите внимание:</strong> Эта игра принадлежит к эпохе Flash. Из-за завершения официальной поддержки технологии браузерами, её запуск требует интеграции эмулятора Ruffle.
+    </div>
+
+    <div class="visual-box">
+        🕹️  [Вы находитесь на странице игры]
+    </div>
+
+    <h2>Описание игры:</h2>
+12:42
+
+
+<p style="line-height: 1.6; color: #666;">Легендарный симулятор ресторанного бизнеса. Игрок берет на себя управление пиццерией известного шеф-повара Папы Луи. Вам нужно быстро принимать заказы у капризных посетителей, аккуратно раскладывать начинку, следить за временем выпекания в печи и ровно нарезать пиццу.</p>
+
+    <div class="stats-box">
+        <h3>📊  Статистика и Анализ</h3>
+        <p>⏱️  Время на этой странице: <span id="auto-timer" style="font-size: 20px; font-weight: bold; color: #ff9900;">0</span> секунд</p>
+        <p>⭐ Рейтинг: <span class="stars" onclick="changeRating()">⭐⭐⭐⭐★</span> (<span id="rating-num">4</span>/5)</p>
+    </div>
+
+    <div class="reviews-box">
+        <h3>💬  Отзывы игроков:</h3>
+        <div id="comments">
+            
+        </div>
+        <br>
+        <input type="text" id="com-input" class="com-input" placeholder="Напишите отзыв и нажмите Enter" onkeypress="addComment(event)">
+    </div>
+</div>
+
+<script>
+    let count = 0;
+    let savedTime = localStorage.getItem('papa_louie_time');
+    
+    if (savedTime !== null) {
+        count = parseInt(savedTime);
+        document.getElementById('auto-timer').innerText = count;
+    }
+
+    setInterval(function() {
+        count = count + 1;
+        document.getElementById('auto-timer').innerText = count;
+        localStorage.setItem('papa_louie_time', count);
+    }, 1000);
+
+    function changeRating() {
+        let vote = prompt("Поставьте оценку от 1 до 5:");
+        if(vote >= 1 && vote <= 5) {
+            document.getElementById('rating-num').innerText = vote;
+        }
+    }
+
+    function addComment(e) {
+        if(e.key === 'Enter') {
+            let input = document.getElementById('com-input');
+            if(input.value !== '') {
+                let div = document.getElementById('comments');
+                div.innerHTML += `<div class="review-item"><strong>Гость:</strong> ${input.value}</div>`;
+                input.value = '';
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

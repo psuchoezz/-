@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная Аналитика - Википедия</title>
+    <style>
+        body { font-family: sans-serif; background: #fff0f5; color: #4a4a4a; padding: 20px; }
+        .back-btn { display: inline-block; margin-bottom: 20px; color: #ff66b2; text-decoration: none; font-weight: bold; }
+        .container { background: white; padding: 30px; border-radius: 12px; max-width: 600px; margin: 0 auto; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        h1 { color: #ff66b2; text-align: center; }
+        
+        /* Стили для красивых карточек статистики */
+        .stat-card {
+            background: #f9f9f9; padding: 15px; border-radius: 8px;
+            margin-bottom: 15px; border-left: 5px solid #ff66b2;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .total-box {
+            background: #ffe6f2; padding: 20px; border-radius: 10px;
+            text-align: center; font-size: 18px; font-weight: bold; margin-top: 25px;
+            border: 2px dashed #ff66b2;
+        }
+        .time-value { font-size: 20px; font-weight: bold; color: #4a4a4a; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="index.html" class="back-btn">⬅️  Назад на главную</a>
+    
+    <h1>📊  Панель анализа и статистики</h1>
+    <p style="text-align: center; color: #888;">Данные загружаются из памяти вашего браузера в реальном времени</p>
+
+    <!-- Статистика игры 1 -->
+    <div class="stat-card">
+        <div>
+            <strong style="font-size: 18px;">👗  Салон Красоты (Одевалка)</strong>
+            <br><span style="color: #aaa; font-size: 13px;">Категория: Игры для девочек</span>
+        </div>
+        <div class="time-value"><span id="stat-odevalka">0</span> сек.</div>
+    </div>
+
+    <!-- Статистика игры 2 -->
+    <div class="stat-card" style="border-left-color: #ff9900;">
+        <div>
+            <strong style="font-size: 18px;">🍔  Кафе Папы Луи</strong>
+            <br><span style="color: #aaa; font-size: 13px;">Категория: Флеш-игры</span>
+        </div>
+        <div class="time-value"><span id="stat-papalouie">0</span> сек.</div>
+    </div>
+
+    <!-- Общий итог -->
+    <div class="total-box">
+        ⏱️  Суммарное время во всех играх: 
+        <br><span id="stat-total" style="font-size: 28px; color: #ff66b2;">0</span> секунд
+    </div>
+</div>
+
+<!-- Изучаем логику сбора данных в JavaScript -->
+<script>
+    // 1. Достаем сохраненное время для первой игры. Если его нет, ставим 0.
+    let timeOdevalka = localStorage.getItem('odevalka_time');
+    if (timeOdevalka === null) { timeOdevalka = 0; } else { timeOdevalka = parseInt(timeOdevalka); }
+
+    // 2. Достаем сохраненное время для второй игры. Если его нет, ставим 0.
+    let timePapaLouie = localStorage.getItem('papa_louie_time');
+    if (timePapaLouie === null) { timePapaLouie = 0; } else { timePapaLouie = parseInt(timePapaLouie); }
+
+    // 3. Выводим эти цифры на экран в соответствующие блоки
+    document.getElementById('stat-odevalka').innerText = timeOdevalka;
+    document.getElementById('stat-papalouie').innerText = timePapaLouie;
+
+    // 🧠  УРОК МАТЕМАТИКИ И КОДИНГА:
+    // Мы создаем новую коробку (переменную) 'total', в которую складываем два наших числа.
+    let total = timeOdevalka + timePapaLouie;
+
+    // Выводим общую сумму на экран
+    document.getElementById('stat-total').innerText = total;
+</script>
+
+</body>
+</html>

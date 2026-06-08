@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Википедия Игр для Девочек</title>
+    
+    <!-- ЗДЕСЬ НАЧИНАЮТСЯ НАШИ КРАСИВЫЕ СТИЛИ -->
+    <style>
+        /* Стиль для всей страницы */
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            /* Делаем красивый нежно-розовый градиент на фоне */
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe6f2 100%); 
+            margin: 0; 
+            padding: 0; 
+            color: #4a4a4a;
+        }
+
+        /* Красивая шапка сайта */
+        header {
+            background: linear-gradient(to right, #ff66b2, #ff85c2);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            /* Размытая тень снизу шапки для эффекта объема */
+            box-shadow: 0 4px 15px rgba(255, 102, 178, 0.3);
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+            /* Добавляем тексту легкое свечение */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Главный контейнер для содержимого */
+        .main-container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Стилизуем зеленую кнопку аналитики */
+        .analytics-btn {
+            background: linear-gradient(135deg, #2ed573 0%, #26af5f 100%); 
+            color: white; 
+            padding: 15px 30px; 
+            border-radius: 50px; /* Делаем кнопку идеально круглой по бокам */
+            text-decoration: none; 
+            font-weight: bold; 
+            display: inline-block; 
+            box-shadow: 0 5px 15px rgba(46, 213, 115, 0.4);
+            /* Плавный переход: любые изменения (цвет, размер) займут 0.3 секунды */
+            transition: all 0.3s ease; 
+        }
+
+        /* ЭФФЕКТ ПРИ НАВЕДЕНИИ: Что будет, если навести курсор на кнопку аналитики */
+        .analytics-btn:hover {
+            transform: translateY(-3px); /* Кнопка слегка приподнимается вверх */
+            box-shadow: 0 8px 20px rgba(46, 213, 115, 0.6); /* Тень становится ярче */
+            filter: brightness(1.1); /* Кнопка становится капельку ярче */
+        }
+
+        /* Блок с карточками игр */
+        .menu-grid { 
+            display: flex; 
+            justify-content: center; 
+            gap: 25px; 
+            margin-top: 40px; 
+            flex-wrap: wrap; /* Если экран узкий, карточки перенесутся на новую строку */
+        }
+
+        /* Базовый стиль для карточки игры */
+        .game-card { 
+            background: white; 
+            padding: 30px 20px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05); 
+            text-decoration: none; 
+            color: #4a4a4a;
+            font-weight: bold; 
+            font-size: 18px;
+            width: 250px; 
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        /* Эффект наведения на обычную карточку */
+        .game-card:hover { 
+            transform: translateY(-8px); /* Карточка плавно подпрыгивает */
+            box-shadow: 0 15px 30px rgba(255, 102, 178, 0.2); 
+            border-color: #ffccff; /* Появляется нежная розовая рамка */
+            background: #fff9fc;
+        }
+
+         
+        .flash-card { 
+            border: 2px solid #ff9900; 
+        }
+        
+        /* Эффект наведения на Флеш-карточку */
+        .flash-card:hover {
+            border-color: #ff9900;
+            box-shadow: 0 15px 30px rgba(255, 153, 0, 0.2); 
+            background: #fffdf9;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🌸  Википедия Игр для Девочек 🌸 </h1>
+        <p style="margin: 10px 0 0 0; opacity: 0.9;">Твой гид по миру моды, стиля и культовых флеш-игр</p>
+    </header>
+12:38
+<div class="main-container">
+        
+        <!-- Кнопка Аналитики -->
+        <div style="text-align: center; margin-top: 10px;">
+            <a href="analytics.html" class="analytics-btn">📊  СМОТРЕТЬ ОБЩУЮ АНАЛИТИКУ САЙТА</a>
+        </div>
+
+        <!-- Сетка с карточками игр -->
+        <div class="menu-grid">
+            
+            <!-- Карточка 1: Одевалка -->
+            <a href="game_odevalka.html" class="game-card">
+                <div style="font-size: 40px; margin-bottom: 10px;">👗 </div>
+                Салон Красоты<br>
+                <span style="font-size: 13px; color: #a0a0a0; font-weight: normal;">Категория: Одевалки</span>
+            </a>
+
+            <!-- Карточка 2: Папа Луи -->
+            <a href="game_papalouie.html" class="game-card flash-card">
+                <div style="font-size: 40px; margin-bottom: 10px;">🍔 </div>
+                Кафе Папы Луи<br>
+                <span style="font-size: 13px; color: #ff9900; font-weight: bold;">Ретро FLASH</span>
+            </a>
+            
+        </div>
+
+    </div>
+
+</body>
+</html>
